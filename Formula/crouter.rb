@@ -15,13 +15,18 @@ class Crouter < Formula
 
   def install
     libexec.install "bin", "lib", "providers", "assets", "VERSION", "config.example.sh"
-    chmod 0755, Dir[libexec/"bin/*"]
+    executables = Dir[libexec/"bin/*"].select { |entry| File.file?(entry) && !File.symlink?(entry) }
+    chmod 0755, executables unless executables.empty?
     bin.install_symlink libexec/"bin/crouter"
     bash_completion.install "completions/crouter.bash" => "crouter"
     zsh_completion.install "completions/crouter.zsh" => "_crouter"
   end
 
   test do
+    ENV["HOME"] = testpath.to_s
     assert_match version.to_s, shell_output("#{bin}/crouter --version")
+    assert_match "Usage:", shell_output("#{bin}/crouter --help")
+    assert_path_exists bash_completion/"crouter"
+    assert_path_exists zsh_completion/"_crouter"
   end
 end

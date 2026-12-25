@@ -39,3 +39,12 @@ brew upgrade crouter
 > ```bash
 > xattr -dr com.apple.quarantine "/Applications/Gemini Web Studio.app"
 > ```
+
+## Verification
+
+Validate all Formula and Cask definitions offline (Ruby syntax, pinned 64-hex SHA-256 digests, strict HTTPS URLs, version-tag consistency, and `~/Library/` containment for `zap trash` paths):
+
+```bash
+ruby scripts/audit_tap.rb
+ruby test/test_tap_contract.rb
+```
