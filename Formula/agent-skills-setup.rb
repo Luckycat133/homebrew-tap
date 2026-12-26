@@ -1,8 +1,8 @@
 class AgentSkillsSetup < Formula
   desc "Read-only security doctor (SARIF 2.1.0), diff & zero-leak migration for 90+ AI coding IDEs/CLIs"
   homepage "https://github.com/Luckycat133/skills-repo"
-  url "https://github.com/Luckycat133/skills-repo/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "19be2919562b8dc60bd46b8a420f09d292403625448c7a4de7f449e5b0c1330e"
+  url "https://github.com/Luckycat133/skills-repo/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "021dfc5b05adb0335f23c62f7d3263db78f723ed5294898232ac7e8d5002400f"
   license "MIT"
 
   depends_on "python@3.12"
