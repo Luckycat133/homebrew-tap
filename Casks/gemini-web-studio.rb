@@ -12,6 +12,8 @@ cask "gemini-web-studio" do
     strategy :github_latest
   end
 
+  auto_updates true
+  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "Gemini Web Studio.app"
@@ -27,5 +29,8 @@ cask "gemini-web-studio" do
     Gemini Web Studio is locally signed without Apple notarization.
     If macOS Gatekeeper warns on first launch, run:
       xattr -dr com.apple.quarantine "/Applications/Gemini Web Studio.app"
+
+    Shared runtime state and LaunchAgent receipts under ~/.local/state/gemini-web-mcp
+    are preserved across upgrades and cask uninstalls so CLI/MCP sessions stay intact.
   EOS
 end
