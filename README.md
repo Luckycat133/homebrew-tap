@@ -1,6 +1,6 @@
 # Luckycat133 Homebrew Tap
 
-Official Homebrew tap for **[Gemini Web Studio](https://github.com/Luckycat133/gemini-web-app)** (macOS 14+ Apple Silicon Cask), **[crouter](https://github.com/Luckycat133/crouter)** (multi-provider Claude Code router Formula), and **[agent-skills-setup](https://github.com/Luckycathttps://github.com/Luckycat133/skills-repo)** (CLI Formula).
+Official Homebrew tap for **[Gemini Web Studio](https://github.com/Luckycat133/gemini-web-app)** (macOS 14+ Apple Silicon Cask), **[crouter](https://github.com/Luckycat133/crouter)** (multi-provider Claude Code router Formula), and **[agent-skills-setup](https://github.com/Luckycat133/skills-repo)** (CLI Formula).
 
 ## Packages
 
