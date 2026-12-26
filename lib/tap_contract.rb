@@ -133,6 +133,14 @@ module TapContract
       if tags.length > 1
         errors << "#{rel}: inconsistent version tags in formula url (#{tags.join(', ')})"
       end
+
+      if (primary_tag = tags.first) && (test_match = source.match(/test\s+do\b(.*?)^\s*end\b/m))
+        test_body = test_match[1]
+        asserted_versions = test_body.scan(/assert_match\s+"(\d+\.\d+\.\d+)"/).flatten.uniq
+        if asserted_versions.any? && !asserted_versions.include?(primary_tag)
+          errors << "#{rel}: test block version assertion (#{asserted_versions.join(', ')}) does not match url version (#{primary_tag})"
+        end
+      end
     end
   end
 
