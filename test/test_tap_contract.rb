@@ -90,4 +90,37 @@ Dir.mktmpdir("homebrew_tap_test_") do |tmp|
   assert(joined.include?("unsafe zap trash path '~/.ssh'"), "missing prefix zap guard:\n#{joined}")
 end
 
+# 3. Stale version assertion in formula test block fails closed.
+Dir.mktmpdir("homebrew_tap_stale_test_") do |tmp|
+  write_file(
+    tmp,
+    "Formula/stale_tool.rb",
+    <<~RUBY,
+      class StaleTool < Formula
+        desc "Stale tool"
+        homepage "https://example.com/stale"
+        url "https://example.com/stale/archive/refs/tags/v1.2.0.tar.gz"
+        sha256 "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        license "MIT"
+
+        def install
+          bin.install "stale"
+        end
+
+        test do
+          out = shell_output("\#{bin}/stale --version")
+          assert_match "1.1.0", out
+        end
+      end
+    RUBY
+  )
+
+  stale_result = TapContract.audit_repo(tmp)
+  assert(!stale_result.ok?, "expected stale test assertion to fail contract audit")
+  assert(
+    stale_result.errors.any? { |e| e.include?("test block version assertion (1.1.0) does not match url version (1.2.0)") },
+    "missing test version drift error: #{stale_result.errors.join('; ')}"
+  )
+end
+
 puts "ok    homebrew-tap offline contract suite passed"
