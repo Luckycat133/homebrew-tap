@@ -1,6 +1,6 @@
 cask "gemini-web-studio" do
-  version "0.5.1"
-  sha256 "5ed6a42c124f5f91670e195c106183b5f4dca8147b76062903743f91cc12719f"
+  version "0.5.3"
+  sha256 "26463c0f620808a64bb94164acc027ee429baad6004f3bec92ddd09138f7a507"
 
   url "https://github.com/Luckycat133/gemini-web-app/releases/download/v#{version}/GeminiWebStudio-v#{version}-macos-universal.dmg"
   name "Gemini Web Studio"
