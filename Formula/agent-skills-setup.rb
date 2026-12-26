@@ -1,8 +1,8 @@
 class AgentSkillsSetup < Formula
   desc "Read-only security doctor (SARIF 2.1.0), diff & zero-leak migration for 90+ AI coding IDEs/CLIs"
   homepage "https://github.com/Luckycat133/skills-repo"
-  url "https://github.com/Luckycat133/skills-repo/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "d62bdeb1497ad8f1214c441ed9729f31d507109c50310aaa1c623dff5336806d"
+  url "https://github.com/Luckycat133/skills-repo/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "19be2919562b8dc60bd46b8a420f09d292403625448c7a4de7f449e5b0c1330e"
   license "MIT"
 
   depends_on "python@3.12"
@@ -21,6 +21,6 @@ class AgentSkillsSetup < Formula
   test do
     out = shell_output("#{bin}/agent-skills-setup list-profiles")
     assert_match "claude-code", out
-    assert_match "0.17.0", out
+    assert_match "0.18.0", out
   end
 end
