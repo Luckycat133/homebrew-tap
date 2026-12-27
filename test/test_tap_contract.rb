@@ -6,6 +6,7 @@ require "json"
 require "open3"
 require "tmpdir"
 require_relative "../lib/tap_contract"
+require_relative "./test_tap_contract_security"
 
 REPO_ROOT = File.expand_path("..", __dir__)
 
@@ -122,5 +123,7 @@ Dir.mktmpdir("homebrew_tap_stale_test_") do |tmp|
     "missing test version drift error: #{stale_result.errors.join('; ')}"
   )
 end
+
+TapContractSecurityTests.run!(REPO_ROOT)
 
 puts "ok    homebrew-tap offline contract suite passed"
