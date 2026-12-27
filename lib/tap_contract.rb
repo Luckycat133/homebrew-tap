@@ -10,6 +10,12 @@ module TapContract
   SHA256_HEX_RE = /\A[0-9a-f]{64}\z/.freeze
   MAX_DESC_LENGTH = 80
   SAFE_ZAP_PREFIX = "~/Library/"
+  DANGEROUS_ZAP_PATHS = [
+    "~/Library/Application Support",
+    "~/Library/Preferences",
+    "~/Library/Caches",
+    "~/Library/Logs"
+  ].freeze
 
   Result = Struct.new(:checked_files, :errors, keyword_init: true) do
     def ok?
@@ -29,6 +35,8 @@ module TapContract
 
     sanitized = raw_url.gsub(/#\{[^}]+\}/, "0.0.0")
     uri = URI.parse(sanitized)
+    return false if uri.userinfo && !uri.userinfo.empty?
+
     uri.is_a?(URI::HTTPS) && !uri.host.to_s.empty?
   rescue URI::InvalidURIError
     false
@@ -41,7 +49,10 @@ module TapContract
     return false if rel.empty? || rel.start_with?("/")
 
     segments = rel.split("/")
-    !segments.empty? && segments.none? { |seg| seg.empty? || seg == "." || seg == ".." }
+    return false if segments.empty? || segments.any? { |seg| seg.empty? || seg == "." || seg == ".." }
+
+    normalized = "#{SAFE_ZAP_PREFIX}#{segments.join("/")}"
+    !DANGEROUS_ZAP_PATHS.include?(normalized)
   end
 
   def audit_repo(root_dir)
@@ -59,12 +70,22 @@ module TapContract
 
     formulas.each do |file_path|
       checked += 1
-      audit_formula(Pathname.new(file_path), root, errors)
+      path = Pathname.new(file_path)
+      if path.symlink?
+        errors << "#{path.relative_path_from(root)}: symlinked formula definitions are forbidden"
+        next
+      end
+      audit_formula(path, root, errors)
     end
 
     casks.each do |file_path|
       checked += 1
-      audit_cask(Pathname.new(file_path), root, errors)
+      path = Pathname.new(file_path)
+      if path.symlink?
+        errors << "#{path.relative_path_from(root)}: symlinked cask definitions are forbidden"
+        next
+      end
+      audit_cask(path, root, errors)
     end
 
     Result.new(checked_files: checked, errors: errors)
